@@ -26,7 +26,7 @@
       <header class="page-header">
         <div class="breadcrumb"><a href="#/" data-route="/">Home</a> / <span>Contact</span></div>
         <h1>Contact Us</h1>
-        <p>Feedback, tax-rate updates, or privacy questions? Email us at <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a> or use the form below.</p>
+        <p>Feedback, tax-rate updates, or privacy questions? Email us at <a href="mailto:shivanshudubey287@gmail.com">shivanshudubey287@gmail.com</a> or use the form below.</p>
       </header>
       <section class="card" style="max-width:680px;">
         <form id="contactForm" class="form-grid" novalidate>
@@ -57,7 +57,7 @@
         st.classList.remove('hidden'); return;
       }
       st.style.background = 'var(--teal-soft)'; st.style.borderColor = 'rgba(13,148,136,.35)';
-      st.textContent = `Thank you, ${name}! (Demo mode: email contact@yourdomain.com directly or connect FormSubmit when live.)`;
+      st.textContent = `Thank you, ${name}! (Demo mode: email shivanshudubey287@gmail.com directly or connect FormSubmit when live.)`;
       st.classList.remove('hidden'); form.reset();
     });
   }
