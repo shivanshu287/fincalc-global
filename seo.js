@@ -2,16 +2,22 @@
   'use strict';
   if (!FC) return;
 
-  const PAGE_URLS = {
-    '/': '/',
-    '/loan-emi': '/loan-emi',
-    '/compound-interest': '/compound-interest',
-    '/rent-vs-buy': '/rent-vs-buy',
-    '/salary-estimator': '/salary-estimator',
-    '/land-converter': '/land-converter'
+  const MAP = {
+    '/loan-emi': [FC.renderLoanPage, FC.bindLoanEvents, 'Loan & EMI Calculator — FinCalc Global'],
+    '/compound-interest': [FC.renderCompoundPage, FC.bindCompoundEvents, 'Compound Interest & Inflation — FinCalc Global'],
+    '/rent-vs-buy': [FC.renderRentBuyPage, FC.bindRentBuyEvents, 'Rent vs. Buy Calculator — FinCalc Global'],
+    '/salary-estimator': [FC.renderSalaryPage, FC.bindSalaryEvents, 'Salary Take-Home Estimator — FinCalc Global'],
+    '/land-converter': [FC.renderLandPage, FC.bindLandEvents, 'Land & Unit Converter — FinCalc Global']
   };
 
-  // Restore saved country across pages
+  function getRouteFromPath() {
+    const p = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+    if (MAP[p]) return p;
+    if (window.FC_PAGE && MAP[window.FC_PAGE]) return window.FC_PAGE;
+    return '';
+  }
+
+  // Save & restore selected country across pages
   try {
     const saved = localStorage.getItem('fc_country');
     if (saved && FC.COUNTRIES && FC.COUNTRIES[saved]) {
@@ -19,7 +25,6 @@
     }
   } catch (e) {}
 
-  // Save country when user changes dropdown or footer region link
   const sel = document.getElementById('countrySelect');
   if (sel) {
     sel.addEventListener('change', e => {
@@ -27,38 +32,27 @@
     });
   }
 
-  // Boot app.js directly on the SEO page's tool while keeping a clean URL bar
-  if (window.FC_PAGE && PAGE_URLS[window.FC_PAGE] && !window.location.hash) {
-    const cleanUrl = window.location.pathname + window.location.search;
-    try {
-      history.replaceState(null, '', cleanUrl + '#' + window.FC_PAGE);
-      setTimeout(() => {
-        try { history.replaceState(null, '', cleanUrl); } catch (e) {}
-      }, 0);
-    } catch (e) {}
+  // Boot app.js directly onto the matching tool URL
+  const target = getRouteFromPath();
+  if (target && !window.location.hash) {
+    try { window.location.hash = '#' + target; } catch (e) {}
   }
 
-  // Navigate to real clean SEO URLs when clicking tool links
-  document.addEventListener('click', e => {
-    const cl = e.target.closest('[data-switch-country]');
-    if (cl) {
-      const code = cl.getAttribute('data-switch-country');
-      try { localStorage.setItem('fc_country', code); } catch (err) {}
-      return;
+  // Safeguard: guarantee the matching calculator renders on direct URL visit
+  window.addEventListener('load', () => {
+    const t = getRouteFromPath();
+    if (!t || !MAP[t]) return;
+    const h = window.location.hash.replace(/^#/, '');
+    if (h && h !== t) return;
+    const app = document.getElementById('app');
+    if (app && app.querySelector('.hero')) {
+      const [render, bind, title] = MAP[t];
+      if (typeof render === 'function') {
+        document.title = title;
+        app.innerHTML = render();
+        if (typeof bind === 'function') bind();
+        if (FC.state) FC.state.route = t;
+      }
     }
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    const lk = e.target.closest('a[data-route]');
-    if (!lk) return;
-    const route = lk.getAttribute('data-route');
-    if (!PAGE_URLS[route]) return; // let app.js handle /about, /contact, /privacy-policy, /terms
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    const targetPath = PAGE_URLS[route];
-    const currentPath = window.location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
-    if (currentPath === targetPath && !window.location.hash) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    window.location.href = targetPath;
-  }, true);
+  });
 })(window.FC);
