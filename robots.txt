@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fincalc-global.myfincalc.workers.dev/sitemap.xml
