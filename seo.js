@@ -4,6 +4,7 @@
 
   const MAP = {
     '/loan-emi': [FC.renderLoanPage, FC.bindLoanEvents, 'Loan & EMI Calculator — FinCalc Global'],
+    '/sip-calculator': [FC.renderSipPage, FC.bindSipEvents, 'SIP & Step-Up Calculator — FinCalc Global'],
     '/compound-interest': [FC.renderCompoundPage, FC.bindCompoundEvents, 'Compound Interest & Inflation — FinCalc Global'],
     '/rent-vs-buy': [FC.renderRentBuyPage, FC.bindRentBuyEvents, 'Rent vs. Buy Calculator — FinCalc Global'],
     '/salary-estimator': [FC.renderSalaryPage, FC.bindSalaryEvents, 'Salary Take-Home Estimator — FinCalc Global'],
