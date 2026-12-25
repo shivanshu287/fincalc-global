@@ -45,20 +45,54 @@
   function bindContactEvents() {
     const form = document.getElementById('contactForm');
     if (!form) return;
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const name = document.getElementById('ctName').value.trim();
       const email = document.getElementById('ctEmail').value.trim();
+      const topic = document.getElementById('ctTopic').value;
       const msg = document.getElementById('ctMsg').value.trim();
       const st = document.getElementById('ctStatus');
+      const btn = form.querySelector('button[type="submit"]');
+      const mailLink = document.querySelector('a[href^="mailto:"]');
+      const toEmail = mailLink ? mailLink.getAttribute('href').replace('mailto:', '').trim() : '';
+
+      const showMsg = (bg, border, text) => {
+        st.style.background = bg;
+        st.style.borderColor = border;
+        st.textContent = text;
+        st.classList.remove('hidden');
+      };
+
       if (!name || !email || !email.includes('@') || !msg) {
-        st.style.background = 'var(--rose-soft)'; st.style.borderColor = 'rgba(220,38,38,.35)';
-        st.textContent = 'Please complete your name, a valid email address, and a message.';
-        st.classList.remove('hidden'); return;
+        showMsg('var(--rose-soft)', 'rgba(220,38,38,.35)', 'Please complete your name, a valid email address, and a message.');
+        return;
       }
-      st.style.background = 'var(--teal-soft)'; st.style.borderColor = 'rgba(13,148,136,.35)';
-      st.textContent = `Thank you, ${name}! (Demo mode: email shivanshudubey287@gmail.com directly or connect FormSubmit when live.)`;
-      st.classList.remove('hidden'); form.reset();
+      if (!toEmail || toEmail === 'contact@yourdomain.com') {
+        showMsg('var(--amber-soft)', 'rgba(217,119,6,.35)', 'Please add your real email in app.js first.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, email, topic, message: msg, _subject: `FinCalc Global: ${topic}`, _template: 'table' })
+        });
+        const data = await res.json();
+        if (data.success === true || data.success === 'true') {
+          showMsg('var(--teal-soft)', 'rgba(13,148,136,.35)', `Thank you, ${name}! Your message has been sent. We'll reply soon.`);
+          form.reset();
+        } else {
+          showMsg('var(--amber-soft)', 'rgba(217,119,6,.35)', data.message || `First-time setup: please check ${toEmail} and click Activate Form.`);
+        }
+      } catch (err) {
+        showMsg('var(--rose-soft)', 'rgba(220,38,38,.35)', `Could not send right now. Please email ${toEmail} directly.`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Message';
+      }
     });
   }
 
