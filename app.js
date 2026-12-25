@@ -202,6 +202,7 @@
   const ROUTES = {
     '/': { render: FC.renderHome, title: 'FinCalc Global — Multi-Country Finance & Tax Calculators' },
     '/loan-emi': { render: FC.renderLoanPage, bind: FC.bindLoanEvents, title: 'Loan & EMI Calculator — FinCalc Global' },
+    '/sip-calculator': { render: FC.renderSipPage, bind: FC.bindSipEvents, title: 'SIP & Step-Up Calculator — FinCalc Global' },
     '/compound-interest': { render: FC.renderCompoundPage, bind: FC.bindCompoundEvents, title: 'Compound Interest & Inflation — FinCalc Global' },
     '/rent-vs-buy': { render: FC.renderRentBuyPage, bind: FC.bindRentBuyEvents, title: 'Rent vs. Buy Calculator — FinCalc Global' },
     '/salary-estimator': { render: FC.renderSalaryPage, bind: FC.bindSalaryEvents, title: 'Salary Take-Home Estimator — FinCalc Global' },
