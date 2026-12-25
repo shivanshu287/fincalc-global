@@ -236,3 +236,23 @@ details.faq-item[open] summary::after { content: "−"; }
 .text-positive { color: var(--teal); font-weight: 700; }
 .text-danger { color: var(--rose); font-weight: 700; }
 .mt-1 { margin-top: .75rem; } .mb-1 { margin-bottom: .75rem; }
+
+/* Mobile Header Fit Fix */
+.site-header { overflow-x: clip; }
+.header-inner { gap: 0.4rem; }
+.brand { min-width: 0; }
+.header-controls { min-width: 0; }
+@media (max-width: 600px) {
+  .header-inner { padding-inline: 0.75rem; gap: 0.35rem; }
+  .brand { font-size: 0.92rem; gap: 0.4rem; }
+  .brand-icon { width: 30px; height: 30px; border-radius: 8px; }
+  .header-controls { gap: 0.25rem; }
+  .country-select { max-width: 112px; padding: 0 0.35rem; text-overflow: ellipsis; }
+  .icon-btn { min-width: 44px; width: 44px; }
+}
+@media (max-width: 390px) {
+  .header-inner { padding-inline: 0.55rem; }
+  .brand { font-size: 0.85rem; }
+  .brand > span:last-child { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+  .country-select { max-width: 98px; }
+}
